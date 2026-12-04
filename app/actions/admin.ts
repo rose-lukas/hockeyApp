@@ -6,6 +6,7 @@ import { z } from "zod";
 import { friendly, type ActionState } from "@/lib/errors";
 import { parseDollarsToCents } from "@/lib/money";
 import { date, fields, id, kind, name, shortText, status, time } from "@/lib/schemas";
+import { BADGE_SLUGS } from "@/lib/badges";
 import { RINK_SLUGS, findRink } from "@/lib/rinks";
 import { rpc, supabaseServer } from "@/lib/supabase";
 
@@ -152,6 +153,12 @@ export async function renamePlayer(_prev: ActionState, form: FormData) {
   const p = parse(z.object({ id, name }), form);
   if (!p.ok) return p.state;
   return call("rename_player", { p_id: p.data.id, p_name: p.data.name }, "Renamed.");
+}
+
+export async function setPlayerBadge(_prev: ActionState, form: FormData) {
+  const p = parse(z.object({ id, badge: z.enum(BADGE_SLUGS, "Pick a badge.").or(z.literal("").transform(() => null)) }), form);
+  if (!p.ok) return p.state;
+  return call("set_player_badge", { p_id: p.data.id, p_badge: p.data.badge }, p.data.badge ? "Badge given." : "Badge removed.");
 }
 
 export async function mergePlayers(_prev: ActionState, form: FormData) {

@@ -1,7 +1,8 @@
-import { addSeasonPass, deletePlayer, deleteSeasonPass, mergePlayers, renamePlayer } from "@/app/actions/admin";
+import { addSeasonPass, deletePlayer, deleteSeasonPass, mergePlayers, renamePlayer, setPlayerBadge } from "@/app/actions/admin";
 import { ActionForm, Submit } from "@/components/ActionForm";
 import { AmountEditor, Card, H1, StatusButtons } from "@/components/Admin";
 import { Field } from "@/components/Field";
+import { BADGES, findBadge } from "@/lib/badges";
 import { getCurrentSeason, getPlayers, getSeasonPasses } from "@/lib/queries";
 
 export default async function PlayersPage() {
@@ -42,11 +43,26 @@ export default async function PlayersPage() {
         </p>
         {players.map((pl) => (
           <details key={pl.id} className="rounded-xl border bg-surface">
-            <summary className="flex min-h-12 cursor-pointer items-center px-4 font-semibold">{pl.name}</summary>
+            <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-2 px-4 font-semibold">
+              <span>{pl.name}</span>
+              {findBadge(pl.badge) && <span className="text-sm font-normal text-muted">{findBadge(pl.badge)?.emoji} {findBadge(pl.badge)?.label}</span>}
+            </summary>
             <div className="flex flex-col gap-4 border-t p-4">
               <ActionForm action={renamePlayer} className="flex items-end gap-2">
                 <input type="hidden" name="id" value={pl.id} />
                 <div className="flex-1"><Field label="Rename" name="name" defaultValue={pl.name} required minLength={2} maxLength={40} /></div>
+                <Submit variant="secondary">Save</Submit>
+              </ActionForm>
+
+              <ActionForm action={setPlayerBadge} className="flex items-end gap-2">
+                <input type="hidden" name="id" value={pl.id} />
+                <label className="block flex-1">
+                  <span className="text-sm font-semibold">Badge</span>
+                  <select name="badge" defaultValue={pl.badge ?? ""} className="mt-1 block min-h-11 w-full rounded-lg border bg-surface px-3">
+                    <option value="">None</option>
+                    {BADGES.map((b) => <option key={b.slug} value={b.slug}>{b.emoji} {b.label}</option>)}
+                  </select>
+                </label>
                 <Submit variant="secondary">Save</Submit>
               </ActionForm>
 

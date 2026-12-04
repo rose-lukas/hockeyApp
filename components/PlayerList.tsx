@@ -1,5 +1,6 @@
 import type { ListRow } from "@/lib/types";
 import { StatusPill } from "./StatusPill";
+import { findBadge } from "@/lib/badges";
 
 export function PlayerList({ rows }: { rows: ListRow[] }) {
   if (rows.length === 0) {
@@ -13,9 +14,22 @@ export function PlayerList({ rows }: { rows: ListRow[] }) {
             {r.name}
             {r.kind === "night" && <span className="ml-2 text-xs text-muted">1 night</span>}
           </span>
-          <StatusPill status={r.status} />
+          <span className="flex shrink-0 items-center gap-2">
+            {badge(r.badge)}
+            <StatusPill status={r.status} />
+          </span>
         </li>
       ))}
     </ul>
+  );
+}
+
+function badge(slug: string | null) {
+  const b = findBadge(slug);
+  if (!b) return null;
+  return (
+    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[13px] font-semibold ${b.style}`}>
+      <span aria-hidden>{b.emoji}</span>{b.label}
+    </span>
   );
 }

@@ -102,8 +102,8 @@ export async function getSeasonPasses(seasonId: string) {
 
 export async function getPlayers() {
   const supabase = await supabaseServer();
-  const { data } = await supabase.from("player").select("id, name, created_at").order("name");
-  return (data ?? []) as { id: string; name: string; created_at: string }[];
+  const { data } = await supabase.from("player").select("id, name, created_at, badge").order("name");
+  return (data ?? []) as { id: string; name: string; created_at: string; badge: string | null }[];
 }
 
 export async function getAbsences(nightId: string) {

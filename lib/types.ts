@@ -45,6 +45,7 @@ export type ListRow = {
   enrolment_id: string;
   status: Status;
   amount_cents: number;
+  badge: string | null;
 };
 
 export type JoinResult = {

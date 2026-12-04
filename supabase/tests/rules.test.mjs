@@ -79,6 +79,15 @@ await as('admin');
 const austinEntry = await val(`select enrolment_id from v_night_list where night_id=$1 and name='Austin Laurin'`, [n1]);
 await db.query(`select api.set_status('night', $1, 'paid')`, [austinEntry]);
 await rejects('invalid status rejected', `select api.set_status('night', $1, 'bogus')`, [austinEntry]);
+const austinId = await val(`select id from player where name_key='austin laurin'`);
+await db.query(`select api.set_player_badge($1, 'mvp')`, [austinId]);
+check('badge shows on the night list', (await val(`select badge from v_night_list where night_id=$1 and name='Austin Laurin'`, [n1])) === 'mvp');
+await db.query(`select api.set_player_badge($1, '')`, [austinId]);
+check('badge can be cleared', (await val(`select badge from v_night_list where night_id=$1 and name='Austin Laurin'`, [n1])) === null);
+await rejects('bad badge format rejected', `select api.set_player_badge($1, 'Bad Badge!')`, [austinId]);
+await as('anon');
+await rejects('anon cannot set badge', `select api.set_player_badge(gen_random_uuid(), 'mvp')`);
+await as('admin');
 await as('anon');
 check('re-join never downgrades paid', (await val(`select api.join_night('Austin Laurin', $1) ->> 'status'`, [n1])) === 'paid');
 
