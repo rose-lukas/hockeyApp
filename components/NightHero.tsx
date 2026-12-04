@@ -20,7 +20,7 @@ export function NightHero({ night, label, prominent = false, fullBleed = false }
     >
       <div className="flex items-center justify-between gap-2">
         <p className={`heading-display font-bold uppercase tracking-wider opacity-75 ${prominent ? "text-xl" : "text-[13px]"}`}>{label}</p>
-        {!cancelled && <BookingBadge status={night.booking_status} />}
+        {!cancelled && <BookingBadge status={night.booking_status} faceoffAt={night.faceoff_at} />}
       </div>
       <div className={prominent ? "mt-auto flex flex-col justify-end pb-1" : "mt-4"}>
         <p className={`font-display ${prominent ? "text-5xl" : "text-4xl"} font-extrabold leading-tight ${cancelled ? "line-through opacity-70" : ""}`}>

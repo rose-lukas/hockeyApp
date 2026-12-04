@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { arenaLabel } from "@/lib/rinks";
-import { formatScheduleLine } from "@/lib/time";
+import { formatScheduleLine, isFinished } from "@/lib/time";
 import type { NightSummary } from "@/lib/types";
 import { BookingBadge } from "./StatusPill";
 
@@ -12,7 +12,7 @@ export function Schedule({ nights, currentId }: { nights: NightSummary[]; curren
   return (
     <ul className="divide-y overflow-hidden rounded-xl border bg-surface">
       {nights.map((n) => {
-        const done = Date.parse(n.faceoff_at) + 2 * 3600_000 < now;
+        const done = isFinished(n.faceoff_at, now);
         const cancelled = n.status === "cancelled";
         return (
           <li key={n.id}>
@@ -28,7 +28,7 @@ export function Schedule({ nights, currentId }: { nights: NightSummary[]; curren
                 </span>
               </span>
               <span className="flex items-center gap-2">
-                {!cancelled && <BookingBadge status={n.booking_status} />}
+                {!cancelled && <BookingBadge status={n.booking_status} faceoffAt={n.faceoff_at} />}
                 <span className="text-sm tabular-nums text-muted">
                   {cancelled ? "Cancelled" : `${n.headcount} in`}
                 </span>

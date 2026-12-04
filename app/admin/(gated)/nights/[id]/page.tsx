@@ -26,7 +26,7 @@ export default async function AdminNightPage({ params }: PageProps<"/admin/night
       <div>
         <div className="flex items-center gap-2">
           <H1>{formatLongDay(night.faceoff_at)}</H1>
-          <BookingBadge status={night.booking_status} />
+          <BookingBadge status={night.booking_status} faceoffAt={night.faceoff_at} />
         </div>
         <p className="text-muted">
           {formatTime(night.faceoff_at)}{arenaLabel(night) && ` · ${arenaLabel(night)}`} · {night.headcount} on the list · {night.paid_count} paid
@@ -96,7 +96,6 @@ export default async function AdminNightPage({ params }: PageProps<"/admin/night
             <Field label="Faceoff" name="time" type="time" required defaultValue={local.time} />
           </div>
           <RinkSelect defaultValue={night.rink_slug} />
-          <Field label="Arena" name="arena" maxLength={80} defaultValue={night.arena} />
           <Field label="Note" name="note" maxLength={200} defaultValue={night.note} />
           <Field label="Rink cost override ($, optional)" name="rinkCost" inputMode="decimal"
             placeholder={`Default: ${(night.rink_cost_cents / 100).toFixed(2)}`}

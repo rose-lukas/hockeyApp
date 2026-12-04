@@ -1,4 +1,5 @@
 import { supabaseServer } from "./supabase";
+import { isFinished } from "./time";
 import type { ListRow, NightSummary, PiggyBank, Season, Status } from "./types";
 
 export async function getCurrentSeason() {
@@ -31,7 +32,7 @@ export async function getNightList(nightId: string) {
 
 /** First night that hasn't finished yet; a game counts as "next" until 2h after faceoff. */
 export function pickNextNight(nights: NightSummary[], now = Date.now()) {
-  return nights.find((n) => n.status === "scheduled" && Date.parse(n.faceoff_at) + 2 * 3600_000 > now) ?? null;
+  return nights.find((n) => n.status === "scheduled" && !isFinished(n.faceoff_at, now)) ?? null;
 }
 
 export async function getPiggyBank(seasonId: string) {

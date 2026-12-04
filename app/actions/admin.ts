@@ -6,7 +6,7 @@ import { z } from "zod";
 import { friendly, type ActionState } from "@/lib/errors";
 import { parseDollarsToCents } from "@/lib/money";
 import { date, fields, id, kind, name, shortText, status, time } from "@/lib/schemas";
-import { RINK_SLUGS } from "@/lib/rinks";
+import { RINK_SLUGS, findRink } from "@/lib/rinks";
 import { rpc, supabaseServer } from "@/lib/supabase";
 
 async function call(fn: string, args: Record<string, unknown>, done: string): Promise<ActionState> {
@@ -109,9 +109,9 @@ export async function saveNight(_prev: ActionState, form: FormData) {
   const p = parse(
     z.object({
       id: id.optional().or(z.literal("").transform(() => undefined)),
-      date, time, arena: shortText(80), note: shortText(200),
+      date, time, note: shortText(200),
       rinkCost: optionalCents,
-      rink: z.enum(RINK_SLUGS, "Pick a rink from the list.").or(z.literal("").transform(() => null)).default(null),
+      rink: z.enum(RINK_SLUGS, "Pick a rink."),
     }),
     form,
   );
@@ -119,7 +119,7 @@ export async function saveNight(_prev: ActionState, form: FormData) {
   const { id: nightId, ...d } = p.data;
   return call(
     "save_night",
-    { p_id: nightId ?? null, p_date: d.date, p_time: d.time, p_arena: d.arena, p_note: d.note, p_rink_cost_cents: d.rinkCost, p_rink_slug: d.rink },
+    { p_id: nightId ?? null, p_date: d.date, p_time: d.time, p_arena: findRink(d.rink)?.name ?? "", p_note: d.note, p_rink_cost_cents: d.rinkCost, p_rink_slug: d.rink },
     nightId ? "Night saved." : "Night added.",
   );
 }

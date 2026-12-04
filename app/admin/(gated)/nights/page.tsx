@@ -29,7 +29,6 @@ export default async function NightsPage() {
             <Field label="Faceoff" name="time" type="time" required defaultValue={lastLocal?.time ?? "21:00"} />
           </div>
           <RinkSelect defaultValue={last?.rink_slug} />
-          <Field label="Arena" name="arena" maxLength={80} defaultValue={last?.arena ?? ""} />
           <Field label="Note (optional)" name="note" maxLength={200} />
           <Field label="Rink cost override ($, optional)" name="rinkCost" inputMode="decimal"
             hint="Leave blank to use the season's default rink cost." />
@@ -47,7 +46,7 @@ export default async function NightsPage() {
                 <span className="ml-2 text-sm text-muted">{formatTime(n.faceoff_at)}{arenaLabel(n) && ` · ${arenaLabel(n)}`}</span>
               </span>
               <span className="flex items-center gap-2">
-                <BookingBadge status={n.booking_status} />
+                <BookingBadge status={n.booking_status} faceoffAt={n.faceoff_at} />
                 <span className="text-sm tabular-nums text-muted">{n.paid_count}/{n.headcount} paid ›</span>
               </span>
             </Link>

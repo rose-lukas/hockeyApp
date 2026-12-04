@@ -11,6 +11,9 @@ export const RINKS: readonly Rink[] = [
   { slug: "community", name: "Wasaga Stars Arena - Community Rink", image: "/images/rinks/community-rink.jpg" },
 ];
 
+/** Spectator Rink: the original hero photo, so it is what older nights already show. */
+export const DEFAULT_RINK_SLUG = "spectator";
+
 export const RINK_SLUGS = RINKS.map((r) => r.slug) as [string, ...string[]];
 
 export function findRink(slug: string | null | undefined) {
@@ -22,7 +25,7 @@ export function heroImageFor(slug: string | null | undefined) {
   return findRink(slug)?.image ?? DEFAULT_HERO_IMAGE;
 }
 
-/** Arena text shown for a night: the typed arena, else the chosen rink's name. */
+/** Arena text shown for a night: the chosen rink's name, else the arena text saved before rinks existed. */
 export function arenaLabel(night: { arena: string; rink_slug: string | null }) {
-  return night.arena || findRink(night.rink_slug)?.name || "";
+  return findRink(night.rink_slug)?.name ?? night.arena;
 }

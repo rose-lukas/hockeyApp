@@ -31,6 +31,9 @@ function formatClock(iso: string) {
   return minutePart === "00" ? `${hour}${suffix}` : `${hour}:${minutePart}${suffix}`;
 }
 
+/** A game counts as finished 2h after faceoff. */
+export const isFinished = (iso: string, now = Date.now()) => Date.parse(iso) + 2 * 3600_000 < now;
+
 export const formatDay = (iso: string) => dayFmt.format(new Date(iso));
 export const formatLongDay = (iso: string) => longDayFmt.format(new Date(iso));
 export const formatTime = (iso: string) => timeFmt.format(new Date(iso));

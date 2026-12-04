@@ -1,3 +1,4 @@
+import { isFinished } from "@/lib/time";
 import type { Status } from "@/lib/types";
 
 const STYLE: Record<Status, string> = {
@@ -22,13 +23,21 @@ export function StatusPill({ status }: { status: Status }) {
   );
 }
 
-export function BookingBadge({ status }: { status: "planned" | "booked" }) {
+export function BookingBadge({ status, faceoffAt }: { status: "planned" | "booked"; faceoffAt?: string }) {
   const booked = status === "booked";
+  const finished = faceoffAt !== undefined && isFinished(faceoffAt);
+  let style = "bg-owing-soft text-owing";
+  let label = "Planned";
+  if (finished) {
+    style = "bg-sunken text-muted";
+    label = "Finished";
+  } else if (booked) {
+    style = "bg-paid-soft text-paid";
+    label = "Booked";
+  }
   return (
-    <span
-      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[13px] font-semibold ${booked ? "bg-paid-soft text-paid" : "bg-owing-soft text-owing"}`}
-    >
-      {booked ? "Booked" : "Planned"}
+    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[13px] font-semibold ${style}`}>
+      {label}
     </span>
   );
 }
