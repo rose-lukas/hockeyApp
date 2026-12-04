@@ -7,7 +7,8 @@ export const DEFAULT_HERO_IMAGE = "/images/rink-hero.jpg";
  * Slugs are stored on nights (night.rink_slug), so never rename one that is in use.
  */
 export const RINKS: readonly Rink[] = [
-  { slug: "main", name: "Main rink", image: DEFAULT_HERO_IMAGE },
+  { slug: "spectator", name: "Wasaga Stars Arena - Spectator Rink", image: DEFAULT_HERO_IMAGE },
+  { slug: "community", name: "Wasaga Stars Arena - Community Rink", image: "/images/rinks/community-rink.jpg" },
 ];
 
 export const RINK_SLUGS = RINKS.map((r) => r.slug) as [string, ...string[]];
