@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { arenaLabel } from "@/lib/rinks";
 import { formatScheduleLine } from "@/lib/time";
 import type { NightSummary } from "@/lib/types";
 import { BookingBadge } from "./StatusPill";
@@ -23,7 +24,7 @@ export function Schedule({ nights, currentId }: { nights: NightSummary[]; curren
               <span>
                 <span className={`font-semibold ${cancelled ? "line-through" : ""}`}>{formatScheduleLine(n.faceoff_at)}</span>
                 <span className="ml-2 text-sm text-muted">
-                  {n.arena && `${n.arena}`}
+                  {arenaLabel(n)}
                 </span>
               </span>
               <span className="flex items-center gap-2">

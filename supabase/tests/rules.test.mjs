@@ -48,6 +48,13 @@ const past = await val(`select api.save_night(null, '2020-01-04', '21:00', 'Rink
 check('Dec 21:00 Toronto = 02:00 UTC (EST)', (await val(`select to_char(faceoff_at at time zone 'UTC','HH24:MI') from night where id=$1`, [n1])) === '02:00');
 check('Mar 20 21:00 Toronto = 01:00 UTC (EDT)', (await val(`select to_char(faceoff_at at time zone 'UTC','HH24:MI') from night where id=$1`, [n2])) === '01:00');
 
+const nr = await val(`select api.save_night(null, '2027-04-03', '21:00', '', '', null, 'main')`);
+check('save_night stores rink slug', (await val(`select rink_slug from v_night_summary where id=$1`, [nr])) === 'main');
+await db.query(`select api.save_night($1, '2027-04-03', '21:00', '', '', null, null)`, [nr]);
+check('editing a night can clear the rink', (await val(`select rink_slug from v_night_summary where id=$1`, [nr])) === null);
+check('existing nights have no rink (default photo)', (await val(`select rink_slug from v_night_summary where id=$1`, [n1])) === null);
+await rejects('bad rink slug rejected', `select api.save_night(null, '2027-04-10', '21:00', '', '', null, 'Bad Slug!')`);
+
 await as('anon');
 check('join_season creates pending', (await val(`select api.join_season('  Colton   Flipchuk ') ->> 'status'`)) === 'pending');
 check('name normalised', (await val(`select name from player where name_key='colton flipchuk'`)) === 'Colton Flipchuk');

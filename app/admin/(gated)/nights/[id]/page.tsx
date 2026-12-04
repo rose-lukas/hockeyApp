@@ -4,6 +4,8 @@ import { addToNight, deleteNight, removeFromNight, restoreToNight, saveNight, se
 import { ActionForm, Submit } from "@/components/ActionForm";
 import { AmountEditor, Card, H1, StatusButtons } from "@/components/Admin";
 import { Field } from "@/components/Field";
+import { arenaLabel } from "@/lib/rinks";
+import { RinkSelect } from "@/components/RinkSelect";
 import { BookingBadge } from "@/components/StatusPill";
 import { getAbsences, getNight, getNightList } from "@/lib/queries";
 import { formatLongDay, formatTime, toLocalInputs } from "@/lib/time";
@@ -27,7 +29,7 @@ export default async function AdminNightPage({ params }: PageProps<"/admin/night
           <BookingBadge status={night.booking_status} />
         </div>
         <p className="text-muted">
-          {formatTime(night.faceoff_at)}{night.arena && ` · ${night.arena}`} · {night.headcount} on the list · {night.paid_count} paid
+          {formatTime(night.faceoff_at)}{arenaLabel(night) && ` · ${arenaLabel(night)}`} · {night.headcount} on the list · {night.paid_count} paid
           {cancelled && " · Cancelled"}
         </p>
       </div>
@@ -93,6 +95,7 @@ export default async function AdminNightPage({ params }: PageProps<"/admin/night
             <Field label="Date" name="date" type="date" required defaultValue={local.date} />
             <Field label="Faceoff" name="time" type="time" required defaultValue={local.time} />
           </div>
+          <RinkSelect defaultValue={night.rink_slug} />
           <Field label="Arena" name="arena" maxLength={80} defaultValue={night.arena} />
           <Field label="Note" name="note" maxLength={200} defaultValue={night.note} />
           <Field label="Rink cost override ($, optional)" name="rinkCost" inputMode="decimal"

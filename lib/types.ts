@@ -24,6 +24,7 @@ export type NightSummary = {
   paid_count: number;
   booking_status: "planned" | "booked";
   rink_cost_cents: number;
+  rink_slug: string | null;
 };
 
 export type PiggyBank = {

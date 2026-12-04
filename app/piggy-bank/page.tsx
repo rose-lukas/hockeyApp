@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Page, PublicHeader, SectionLabel } from "@/components/Layout";
 import { formatCents } from "@/lib/money";
 import { getCurrentSeason, getNightEntries, getNights, getPiggyBank, getPlayers, getSeasonPasses } from "@/lib/queries";
+import { arenaLabel } from "@/lib/rinks";
 import { formatDay, formatScheduleLine } from "@/lib/time";
 
 export default async function PiggyBankPage() {
@@ -132,7 +133,7 @@ export default async function PiggyBankPage() {
                   {bookedNights.map((night) => (
                     <tr key={night.id} className="border-t border-subtle">
                       <td className="px-3 py-2">{formatScheduleLine(night.faceoff_at)}</td>
-                      <td className="px-3 py-2 text-muted">{night.arena || "Arena TBD"}</td>
+                      <td className="px-3 py-2 text-muted">{arenaLabel(night) || "Arena TBD"}</td>
                       <td className="px-3 py-2 text-right font-semibold tabular-nums">{formatCents(night.rink_cost_cents)}</td>
                     </tr>
                   ))}

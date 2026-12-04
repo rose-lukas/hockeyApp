@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Page, PublicHeader } from "@/components/Layout";
 import { getCurrentSeason, getNights } from "@/lib/queries";
+import { arenaLabel } from "@/lib/rinks";
 import { formatDay, formatTime } from "@/lib/time";
 import { JoinForm } from "./JoinForm";
 
@@ -27,7 +28,7 @@ export default async function JoinPage({ searchParams }: PageProps<"/join">) {
   const now = Date.now();
   const upcoming = (await getNights(season.id))
     .filter((n) => n.status === "scheduled" && Date.parse(n.faceoff_at) > now)
-    .map((n) => ({ id: n.id, label: `${formatDay(n.faceoff_at)} · ${formatTime(n.faceoff_at)}${n.arena ? ` · ${n.arena}` : ""}` }));
+    .map((n) => ({ id: n.id, label: `${formatDay(n.faceoff_at)} · ${formatTime(n.faceoff_at)}${arenaLabel(n) ? ` · ${arenaLabel(n)}` : ""}` }));
 
   return (
     <>

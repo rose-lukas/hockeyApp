@@ -1,5 +1,6 @@
 import type { NightSummary } from "@/lib/types";
 import { BookingBadge } from "./StatusPill";
+import { arenaLabel, heroImageFor } from "@/lib/rinks";
 import { formatNightHeader, formatWeekday } from "@/lib/time";
 
 export function NightHero({ night, label, prominent = false, fullBleed = false }: { readonly night: NightSummary; readonly label: string; readonly prominent?: boolean; readonly fullBleed?: boolean }) {
@@ -15,7 +16,7 @@ export function NightHero({ night, label, prominent = false, fullBleed = false }
   return (
     <section
       className={`flex flex-col justify-between bg-chrome-photo text-fg dark:text-action-text ${sizeClasses}`}
-      style={{ "--hero-photo": "url(/images/rink-hero.jpg)" } as React.CSSProperties}
+      style={{ "--hero-photo": `url(${heroImageFor(night.rink_slug)})` } as React.CSSProperties}
     >
       <div className="flex items-center justify-between gap-2">
         <p className={`heading-display font-bold uppercase tracking-wider opacity-75 ${prominent ? "text-xl" : "text-[13px]"}`}>{label}</p>
@@ -27,7 +28,7 @@ export function NightHero({ night, label, prominent = false, fullBleed = false }
         </p>
         <p className="mt-1 text-[15px] opacity-85">
           {formatWeekday(night.faceoff_at)}
-          {night.arena && ` · ${night.arena}`}
+          {arenaLabel(night) && ` · ${arenaLabel(night)}`}
         </p>
         {cancelled ? (
           <p className="mt-3 font-semibold">This night is cancelled.</p>
